@@ -1,0 +1,102 @@
+﻿@model CalendarViewModel
+
+@{
+    ViewData["Title"] = "Booking Calendar";
+}
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="venueFilter">Filter by Venue:</label>
+            <select id="venueFilter" class="form-control">
+                <option value="">All Venues</option>
+                @foreach (var venue in Model.Venues)
+                {
+                    <option value="@venue.VenueId"
+                            selected="@(Model.SelectedVenueId.HasValue && Model.SelectedVenueId.Value == venue.VenueId ? "selected" : "")">
+                        @venue.VenueName
+                    </option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="dateRange">Date Range:</label>
+            <div class="input-group">
+                <input type="text" id="dateRange" class="form-control"
+                       value="@Model.StartDate.ToString("MMM dd, yyyy") - @Model.EndDate.ToString("MMM dd, yyyy")">
+                <div class="input-group-append">
+                    <button class="btn btn-primary" onclick="refreshCalendar()">Refresh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div id="calendar"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const calendarEl = document.getElementById('calendar');
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                events: @Html.Raw(Json.Serialize(Model.Bookings.Select(b => new
+            {
+                id = b.BookingId,
+                title = $"{b.Event.EventName} - {b.Venue.VenueName}",
+                start = b.BookingDate.ToString("yyyy-MM-dd"),
+                extendedProps = new
+                {
+                    venueId = b.VenueId,
+                    eventId = b.EventId
+                }
+            }))),
+                eventClick: function (info) {
+                    window.location.href = '/Booking/Details/' + info.event.id;
+                }
+            });
+
+            calendar.render();
+
+            document.getElementById('venueFilter').addEventListener('change', function (e) {
+                refreshCalendar();
+            });
+
+            $('#dateRange').daterangepicker({
+                startDate: '@Model.StartDate.ToString("yyyy-MM-dd")',
+                endDate: '@Model.EndDate.ToString("yyyy-MM-dd")',
+                ranges: {
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            });
+
+            function refreshCalendar() {
+                const venueId = document.getElementById('venueFilter').value;
+                const dateRange = $('#dateRange').data('daterangepicker');
+                const startDate = dateRange.startDate.format('YYYY-MM-DD');
+                const endDate = dateRange.endDate.format('YYYY-MM-DD');
+
+                
+                calendar.refetchEvents();
+            }
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+}

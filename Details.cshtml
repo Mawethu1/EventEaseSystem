@@ -1,0 +1,32 @@
+﻿@model Booking
+
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Booking Details</h5>
+        <dl class="row">
+            <dt class="col-sm-3">Event</dt>
+            <dd class="col-sm-9">
+                <a asp-controller="Event" asp-action="Details" asp-route-id="@Model.EventId">@Model.Event.EventName</a>
+            </dd>
+
+            <dt class="col-sm-3">Venue</dt>
+            <dd class="col-sm-9">
+                <a asp-controller="Venue" asp-action="Details" asp-route-id="@Model.VenueId">@Model.Venue.VenueName</a>
+            </dd>
+
+            <dt class="col-sm-3">Booking Date</dt>
+            <dd class="col-sm-9">@Model.BookingDate.ToString("MMM dd, yyyy")</dd>
+
+            <dt class="col-sm-3">Created At</dt>
+            <dd class="col-sm-9">@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</dd>
+        </dl>
+        <div class="btn-group">
+            <a asp-action="Edit" asp-route-id="@Model.BookingId" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
