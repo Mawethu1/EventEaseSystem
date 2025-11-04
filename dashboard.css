@@ -1,0 +1,410 @@
+﻿/* Dashboard specific styles */
+.dashboard-stat-card {
+    height: 150px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+    .dashboard-stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+.dashboard-stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.dashboard-stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Quick Actions */
+.dashboard-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-quick-action-card {
+    flex: 1;
+    min-width: 200px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+    .dashboard-quick-action-card:hover {
+        transform: translateY(-5px);
+    }
+
+.dashboard-quick-action-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Charts */
+.dashboard-chart {
+    height: 300px;
+    margin-bottom: 20px;
+}
+
+.dashboard-chart-container {
+    position: relative;
+    height: 100%;
+}
+
+.dashboard-chart-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Venue Usage */
+.dashboard-venue-usage {
+    margin-bottom: 20px;
+}
+
+.dashboard-venue-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.dashboard-venue-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 1rem;
+}
+
+    .dashboard-venue-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* Activity Timeline */
+.dashboard-activity-timeline {
+    margin-bottom: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 1rem;
+    border-left: 2px solid #dee2e6;
+    margin-bottom: 1rem;
+}
+
+    .timeline-item:before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 1rem;
+        width: 12px;
+        height: 12px;
+        background: white;
+        border-radius: 50%;
+        border: 2px solid #007bff;
+        z-index: 1;
+    }
+
+.timeline-header {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-body {
+    color: #6c757d;
+}
+
+.timeline-footer {
+    margin-top: 0.5rem;
+}
+
+/* Upcoming Events */
+.dashboard-upcoming-events {
+    margin-bottom: 20px;
+}
+
+.dashboard-event-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.dashboard-event-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #007bff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.dashboard-event-info {
+    flex: 1;
+}
+
+.dashboard-event-date {
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Statistics Cards */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-card .stat-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .stat-card .stat-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-quick-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-quick-action-card {
+        width: 100%;
+    }
+
+    .stat-card {
+        margin-bottom: 15px;
+    }
+
+    .dashboard-chart {
+        height: 250px;
+    }
+
+    .dashboard-venue-usage {
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-quick-actions {
+            flex-direction: column;
+        }
+
+        .dashboard-quick-action-card {
+            width: 100%;
+        }
+
+        .stat-card {
+            margin-bottom: 15px;
+        }
+
+        .dashboard-chart {
+            height: 250px;
+        }
+
+        .dashboard-venue-usage {
+            margin-bottom: 15px;
+        }
+
+        .dashboard-upcoming-events {
+            margin-bottom: 15px;
+        }
+
+        .timeline-item {
+            padding: 0.5rem;
+        }
+
+        .dashboard-event-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .dashboard-event-icon {
+            margin-bottom: 1rem;
+        }
+    }
+
+    /* Loading States */
+    .dashboard-loading {
+        position: relative;
+    }
+
+        .dashboard-loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+            .dashboard-loading::after::before {
+                content: '';
+                width: 40px;
+                height: 40px;
+                border: 3px solid #f3f3f3;
+                border-top: 3px solid #007bff;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Print Styles */
+    @media print {
+        .dashboard-chart {
+            display: none;
+        }
+
+        .stat-card {
+            page-break-inside: avoid;
+        }
+
+        .timeline-item {
+            page-break-inside: avoid;
+        }
+
+        .dashboard-event-item {
+            page-break-inside: avoid;
+        }
+    }
+
+    /* Dark Mode Support */
+    @media (prefers-color-scheme: dark) {
+        .dashboard-stat-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+
+        .stat-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+
+        .dashboard-quick-action-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+
+        .timeline-item {
+            border-left-color: #444;
+        }
+
+            .timeline-item:before {
+                border-color: #444;
+            }
+
+        .stat-card .stat-label,
+        .timeline-body {
+            color: #a0a0a0;
+        }
+    }
+
+    /* Animation Classes */
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Custom Scrollbar */
+    .dashboard-scrollbar::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .dashboard-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    .dashboard-scrollbar::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+
+        .dashboard-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+    /* Final Cleanup */
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .dashboard-container {
+        padding: 20px;
+    }
+
+    /* Ensure all cards have consistent spacing */
+    .dashboard-card {
+        margin-bottom: 20px;
+    }

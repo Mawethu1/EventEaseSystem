@@ -1,0 +1,62 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=EventEaseSystem;Trusted_Connection=True;MultipleActiveResultSets=true"
+  },
+  "AzureBlobStorage": {
+    "ConnectionString": "DefaultEndpointsProtocol=https;AccountName=eventeasestorage2025;AccountKey=MIcMhX/808XbDkr35YZbIof88A6oOulw0vWpHstAhZn323iHnsK4HT3NJ0QgTMJe/jHgrGIffRbe+ASt2S8bCQ==;EndpointSuffix=core.windows.net",
+    "ContainerName": "$logs",
+    "BaseUrl": "https://eventeasestorage2025.blob.core.windows.net",
+    "UploadFolder": "uploads",
+    "ThumbnailFolder": "thumbnails",
+    "UseHttps": true,
+    "CacheDurationMinutes": 60
+  },
+  "EmailSettings": {
+    "SmtpServer": "smtp.example.com",
+    "SmtpPort": 587,
+    "SmtpUsername": "test@example.com",
+    "SmtpPassword": "password",
+    "FromEmail": "noreply@example.com",
+    "FromName": "EventEase",
+    "AdminEmail": "admin@example.com",
+    "EnableSsl": true
+  },
+  "PaymentSettings": {
+    "PublishableKey": "pk_test_123",
+    "SecretKey": "sk_test_123",
+    "WebhookSecret": "whsec_123",
+    "Currency": "ZAR",
+    "TestMode": true
+  },
+  "CalendarSettings": {
+    "CalendarId": "primary",
+    "ApplicationName": "EventEase",
+    "CredentialsPath": "credentials.json",
+    "TimeZone": "UTC",
+    "EnableReminders": true,
+    "ReminderMinutesBeforeStart": 30
+  },
+  {
+    "ConnectionStrings": {
+      "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=EventEaseSystem;Trusted_Connection=True;MultipleActiveResultSets=true"
+    },
+    "Kestrel": {
+      "EndpointDefaults": {
+        "Protocols": "Http1AndHttp2"
+      }
+    },
+    "AppSettings": {
+      "SiteTitle": "EventEase System",
+      "TimeZone": "UTC",
+      "DateFormat": "dd/MM/yyyy",
+      "Currency": "ZAR"
+    }
+  }
+}
